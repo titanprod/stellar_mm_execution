@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/ubuntu/Documents/Stellar/lgn_execution/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

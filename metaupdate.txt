@@ -1,0 +1,51 @@
+
+=> λ (lambda):
+
+Estimated every 30 min in the λ-loop using orders from the last 31 minutes.
+
+First λ-loop run occurs 3 min after program start.
+
+Effective λ value is applied only during grid recomputation (solveHJBBackward() via initAndSolveGrid()).
+
+Scaled λ values are applied only during grid recomputation.
+
+************************
+
+=>ε (epsilon):
+
+Estimated every 30 min in the λ-loop using recent price jumps.
+
+First λ-loop run occurs 3 min after program start.
+
+Effective ε value is applied only during grid recomputation.
+
+Scaled ε values are applied only during grid recomputation.
+************************
+
+=>κ (kappa):
+
+The κ-loop (run_kappa_loop) estimates κed every 75 s from personal order executions (fills, spreads, times).
+
+Scaled value is applied only during grid recomputation.
+************************
+
+=> Heston parameters (k, θ, σ, ρ):
+
+Initial calibration occurs immediately at startup.
+
+Subsequent recalibrations happen every 30 min via update_all_parameters().
+
+Updates do not trigger the grid; grid uses the latest Heston values when recomputed.
+
+Heston scaling is applied inside calibrateHestonParameters().
+************************
+
+=> Grid (bid/ask spreads + κ, λ, ε):
+
+Initial computation also occurs immediately at ModelPriceJump construction, using default/bad data.
+
+First recomputation occurs 6 min after program start.
+
+Subsequent recomputations occur every 73 min.
+
+Uses the latest κ, λ, ε, and Heston values at the time of recomputation.

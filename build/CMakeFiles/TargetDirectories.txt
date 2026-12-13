@@ -1,0 +1,4 @@
+/home/ubuntu/Documents/Stellar/lgn_execution/build/CMakeFiles/LgnExecutionLib.dir
+/home/ubuntu/Documents/Stellar/lgn_execution/build/CMakeFiles/BinanceTradingSystem.dir
+/home/ubuntu/Documents/Stellar/lgn_execution/build/CMakeFiles/edit_cache.dir
+/home/ubuntu/Documents/Stellar/lgn_execution/build/CMakeFiles/rebuild_cache.dir

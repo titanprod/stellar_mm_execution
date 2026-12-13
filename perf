@@ -1,0 +1,59 @@
+A) #INSTALL
+sudo apt update
+sudo apt install linux-tools-common linux-tools-$(uname -r)
+
+#BEFORE kernell fix to use perf
+
+# 1. Remount tracing with correct permissions
+sudo mount -o remount,mode=755 /sys/kernel/tracing/
+
+
+# Temporary fix (lasts until reboot)
+sudo sh -c 'echo 1 > /proc/sys/kernel/perf_event_paranoid'
+
+# Permanent fix
+sudo sh -c 'echo "kernel.perf_event_paranoid = 1" >> /etc/sysctl.conf'
+sudo sysctl -p
+
+
+#TO CHECK Sample and by BRANCH => PERF RECORD
+#TO CHECK FULL STAT = > PERF STAT ( REALISTIC)
+
+B ) DEBUG MODE CMAKEFILE
+ set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g -OO -fno-inline")
+
+
+
+C) Command for perf record
+cmake -DCMAKE_BUILD_TYPE=Debug ..
+make -j$(nproc)
+
+
+For both record and stat , reading report by foing "perf report"
+
+
+D) EXECUTION
+I #cycles,instructions,cache
+perf stat -e cycles,instructions,cache-misses ./BinanceTradingSystem
+perf record -g -e cycles,instructions,cache-misses ./BinanceTradingSystem
+
+
+II #Branch Misses
+perf  stat -e branches,branch-misses ./BinanceTradingSystem
+perf  record -g -e branches,branch-misses ./BinanceTradingSystem
+
+
+III #Measure context switches (thread scheduling overhead)
+perf stat -e context-switches,cpu-migrations ./BinanceTradingSystem
+perf record -g -e context-switches,cpu-migrations ./BinanceTradingSystem
+
+
+IV #stale Cycle
+perf stat -e cycles,stalled-cycles-frontend,stalled-cycles-backend ./BinanceTradingSystem
+perf record -g -e cycles,stalled-cycles-frontend,stalled-cycles-backend ./BinanceTradingSystem
+
+
+
+V #Memory management overhead
+perf stat -e dTLB-load-misses,dTLB-store-misses ./BinanceTradingSystem
+perf record -g -e dTLB-load-misses,dTLB-store-misses ./BinanceTradingSystem
